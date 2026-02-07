@@ -114,6 +114,33 @@ app.post('/api/upload', upload.array('files', 5), async (req, res) => {
     }
 });
 
+app.post('/api/analyze', async (req, res) => {
+    try {
+        const { medicalText } = req.body;
+
+        if (!medicalText || medicalText.trim().length === 0) {
+            return res.status(400).json({ error: 'Please enter medical data to analyze.' });
+        }
+
+        // Simulate AI processing delay
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        const analysisResult = generateAnalysis();
+
+        // In a real app, we would process 'medicalText' here
+
+        res.json({
+            message: 'Analysis completed successfully',
+            severity: analysisResult.severity,
+            analysis: analysisResult.analysis
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server error during analysis' });
+    }
+});
+
 // Start Server
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
